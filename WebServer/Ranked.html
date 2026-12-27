@@ -21,6 +21,10 @@
 <div ID="ldb"></div>
 </div>  
 <script>
+// Sixteen rows fit below the header in the 1920x1080 overlay.
+const pageSize = 16;
+const requestedPage = Number(new URLSearchParams(window.location.search).get("page"));
+const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
 url = "getranked.php" + window.location.search
 fetchranked();
 setInterval(fetchranked,1000);// Interval checking for new data
@@ -36,24 +40,28 @@ function fetchranked(){
     });    
 }
 function build(content) {//build
+    document.getElementById('ldb').innerHTML = "";
+    document.getElementById('hdr').innerHTML = "";
     if (content.length == 0) return;
+    const pages = Math.ceil(content.length / pageSize);
+    const currentPage = Math.min(page, pages);
+    const start = (currentPage - 1) * pageSize;
+    const pageLabel = pages > 1 ? " (" + currentPage + "/" + pages + ")" : "";
     //Header
-    document.getElementById('hdr').innerHTML = ""
     hdr =""; 
     hdr += '<div class="cntr2"><div class="txtr">'
-    hdr += '<div class="txtc txtch2">' + "Class: "+ content[0].Class +'</div>'
+    hdr += '<div class="txtc txtch2">' + "Class: "+ content[0].Class + pageLabel +'</div>'
     hdr += '</div></div>'
     document.getElementById('hdr').innerHTML = hdr;
     hdr =""; 
     //Leaderboard
-    t = content.length - 1;
+    const end = Math.min(start + pageSize, content.length);
     ldb = ""
-    document.getElementById('ldb').innerHTML = ""
 
     // Find the lowest value of Best
     let minBest = Math.min(...content.map(item => item.Best !== null ? item.Best : Infinity));
 
-    for (i = 0; i <= t; i++) {
+    for (let i = start; i < end; i++) {
         console.log("i", i); 
         ldb += '<div class="cntr2"><div class="txtr">'
         ldb += '<div class="txtc txtcr2">' + (i+1)  + '</div>';
