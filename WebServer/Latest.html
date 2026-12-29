@@ -36,6 +36,7 @@
 <div ID="hdr"></div>
 <div ID="ldb"></div>
 </div>  
+<script src="classNames.js"></script>
 <script>
 url = "getlatest.php";
 let previousCars = []; // Store the last three car identifiers
@@ -93,7 +94,7 @@ function build(content) { //build
         newRow += '<div class="txtc txtcc">' + newCars[0].Car + '</div>';
         newRow += '<div class="txtc txtcd">' + newCars[0].Driver + '</div>';
         newRow += '<div class="txtc txtcm">' + newCars[0].MakeModel + '</div>';
-        newRow += '<div class="txtc txtcl">' + newCars[0].Class + '</div>';
+        newRow += '<div class="txtc txtcl"></div>';
         newRow += '<div class="txtc txtc6">' + parseFloat(newCars[0].SixtyFour).toFixed(2) + '</div>';
         newRow += '<div class="txtc txtcs">' + parseFloat(newCars[0].Split).toFixed(2) + '</div>';
         newRow += '<div class="txtc txtcf">' + parseFloat(newCars[0].Finish).toFixed(2) + '</div>';
@@ -101,6 +102,9 @@ function build(content) { //build
 
         // Add the new row at the top
         ldbElement.insertAdjacentHTML('afterbegin', newRow);
+        const code = newCars[0].Class;
+        const classCell = ldbElement.firstElementChild.querySelector('.txtcl');
+        classCell.textContent = classNames.get(code)?.short ?? code;
 
         // Update the previousCars array
         previousCars.unshift(newCars[0].Car);

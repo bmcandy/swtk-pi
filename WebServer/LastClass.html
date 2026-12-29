@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html style ="width: 1920px; overflow :hidden">
     <head>
+        <meta charset="utf-8">
         <title>Tree</title>
         <link rel="stylesheet" href="treestyle.css">
     </head>
     <body>
         <section id="leaderboard">
             <div style="transform: none;">
-                <div id="hdr">
+                <div id="hdr" style="padding-bottom:10px">
+                    <div id="lap"></div>
                 </div>
                 <div id="ldb">
                 </div>
             </div>
         </section>
+        <script src="classNames.js"></script>
         <script>
             url = "getlastclass.php"
             fetchlastclass();
@@ -30,13 +33,9 @@
             }
             function build(content) {//build
                 if (content.length == 0) return;
-                //Header
-                document.getElementById('hdr').innerHTML = ""
-                hdr =""; 
-                hdr += '<div style="padding-bottom:10px"><div id="lap">'
-                hdr += content[0].Class +'</div></div>'
-                document.getElementById('hdr').innerHTML = hdr;
-                hdr =""; 
+                const code = content[0].Class;
+                document.getElementById('lap').textContent = classNames.get(code)?.long ?? code;
+
                 //Leaderboard
                 t= content.length -1;
                 ldb = ""
